@@ -2,3 +2,4 @@ result
 .DS_Store
 .devenv
 profiles
+**/__pycache__

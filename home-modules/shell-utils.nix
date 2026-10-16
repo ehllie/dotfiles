@@ -6,8 +6,10 @@
   ...
 }:
 let
-  inherit (pkgs.stdenv) isLinux isDarwin system;
+  inherit (pkgs.stdenv) isLinux isDarwin hostPlatform;
+  inherit (hostPlatform) system;
   inherit (lib) optionals attrValues;
+  selfPkgs = inputs.self.packages.${system};
   unstablePkgs = import inputs.nixpkgs-unstable { inherit system; };
   haskellPkgs =
     ps:
@@ -81,6 +83,9 @@ in
           pandoc
           jq
           nurl
+          ;
+        inherit (selfPkgs)
+          dev-tunnel
           ;
       }
       ++ [

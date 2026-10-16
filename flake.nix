@@ -96,6 +96,7 @@
             pkgs,
             lib,
             system,
+            config,
             ...
           }:
           {
@@ -113,6 +114,7 @@
             };
 
             packages = rec {
+              dev-tunnel = pkgs.callPackage ./packages/dev-tunnel { };
               foundryvtt = pkgs.callPackage ./packages/foundry-vtt { };
               nixvim = pkgs.nixvim.makeNixvimWithModule {
                 module = ./neovim-modules;
@@ -124,14 +126,15 @@
 
             devShells.default = pkgs.mkShell {
               name = "default-shell";
-              packages = lib.attrValues {
-                inherit (pkgs)
-                  age
-                  cloudflared
-                  sops
-                  ssh-to-age
-                  ;
-              };
+              packages =
+                lib.attrValues {
+                  inherit (pkgs)
+                    age
+                    sops
+                    ssh-to-age
+                    ;
+                }
+                ++ config.packages.dev-tunnel.passthru.runtimeInputs;
             };
           };
       }
