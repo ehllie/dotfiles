@@ -6,7 +6,7 @@
 }:
 let
   inherit (osConfig.networking) hostName;
-  inherit (pkgs.stdenv) isDarwin isLinux;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
   inherit (config.home) username;
 
   homeSwitch = "home-manager switch --flake '.#${username}@${hostName}'";

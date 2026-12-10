@@ -24,7 +24,7 @@ in
 
   sops.keyFile = "${config.xdg.configHome}/keys/age/keys.txt";
 
-  launchd.agents.op-age = lib.mkIf pkgs.stdenv.isDarwin {
+  launchd.agents.op-age = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     enable = true;
     config = {
       Program = script;
@@ -33,7 +33,7 @@ in
     };
   };
 
-  systemd.user.services.op-age = lib.mkIf pkgs.stdenv.isLinux {
+  systemd.user.services.op-age = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     Unit = {
       Description = "Generate age key from 1Password ssh key";
     };

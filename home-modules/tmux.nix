@@ -7,7 +7,7 @@
 let
   inherit (pkgs) tmuxPlugins;
   defaultCommand =
-    if pkgs.stdenv.isDarwin then
+    if pkgs.stdenv.hostPlatform.isDarwin then
       ''set-option -g default-command "${pkgs.reattach-to-user-namespace}/bin/reattach-to-user-namespace -l ${pkgs.zsh}/bin/zsh"''
     else
       "";
