@@ -41,6 +41,7 @@
       "chatterino"
       "dbeaver-community"
       "discord"
+      "docker-desktop"
       "gimp"
       "google-chrome"
       "istat-menus"
@@ -48,8 +49,6 @@
       "keycastr"
       "kitty"
       "linearmouse"
-      "microsoft-office"
-      "microsoft-teams"
       "noTunes"
       "nvidia-geforce-now"
       "obsidian"
@@ -116,11 +115,11 @@
     };
 
     registry = {
-      nixpkgs.flake = inputs.nixpkgs-darwin;
+      nixpkgs.flake = inputs.nixpkgs;
     };
 
     nixPath = [
-      "nixpkgs=${inputs.nixpkgs-darwin}"
+      "nixpkgs=${inputs.nixpkgs}"
     ];
   };
 }

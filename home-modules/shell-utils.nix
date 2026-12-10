@@ -6,8 +6,7 @@
   ...
 }:
 let
-  inherit (pkgs.stdenv) isLinux isDarwin hostPlatform;
-  inherit (hostPlatform) system;
+  inherit (pkgs.stdenv.hostPlatform) isLinux isDarwin system;
   inherit (lib) optionals attrValues;
   selfPkgs = inputs.self.packages.${system};
   unstablePkgs = import inputs.nixpkgs-unstable { inherit system; };
@@ -52,13 +51,13 @@ in
     packages =
       attrValues {
         inherit (pkgs)
-          cabal-install
           cargo
           rustc
           gcc
           nodejs
           jdk17
           gleam
+          uv
 
           git
           git-crypt
