@@ -30,12 +30,21 @@ in
             options.desc = "Run code action";
 
           }
+          {
+            mode = "n";
+            key = "<leader>lj";
+            action = mkRaw "function() vim.diagnostic.jump({count = 1}) end";
+            options.desc = "Next diagnostic";
+          }
+          {
+            mode = "n";
+            key = "<leader>lk";
+            action = mkRaw "function() vim.diagnostic.jump({count = -1}) end";
+            options.desc = "Prev diagnostic";
+          }
         ];
-        diagnostic = {
-          "<leader>ld" = "open_float";
-          "<leader>lj" = "goto_next";
-          "<leader>lk" = "goto_prev";
-        };
+        diagnostic."<leader>ld" = "open_float";
+
         lspBuf = {
           K = "hover";
           gd = "definition";
